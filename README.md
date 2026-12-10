@@ -8,6 +8,8 @@ An end-to-end project studying whether earlier NBA regular-season performances c
 
 Across five NBA seasons (2020–21 through 2024–25), the **season-to-date scoring average** outperformed the other four evaluated prediction approaches on the held-out 2024–25 season: **MAE 4.711 points, RMSE 6.205, R² 0.504**. More model complexity did not necessarily produce better predictions.
 
+![Held-out 2024–25 test MAE across five scoring prediction methods](assets/test-model-mae.svg)
+
 ## Project at a glance
 
 | Metric | Value |
@@ -54,7 +56,9 @@ Unusually high-scoring games were harder to predict. These groups use actual fin
 
 ## Repository files and reproducibility
 
-**Source project materials:** `Final_Project_Code.ipynb` (Jupyter notebook), `NBA DATA FINAL PROJ.pdf` (full report), and five NBA CSVs. The complete prepared package is available separately from the repository owner while the code/data uploads are being finalized.
+**Currently published:** [`notebooks/Final_Project_Code.ipynb`](notebooks/Final_Project_Code.ipynb), [`assets/test-model-mae.svg`](assets/test-model-mae.svg), and [`data/README.md`](data/README.md), plus this README, `.gitignore`, and `requirements.txt`.
+
+**Not included in this GitHub repository yet:** the five raw CSV files and the full PDF project report. This portfolio README summarizes the report, but the notebook cannot execute until the original CSVs are supplied. The original source materials and report are retained separately by the project owner.
 
 **Data limitation:** `PlayerStatistics.csv` is approximately 375 MiB and exceeds GitHub's 100 MiB per-file limit; it should be obtained from the original dataset source and placed in `data/PlayerStatistics.csv`, rather than pushed to ordinary Git history.
 
