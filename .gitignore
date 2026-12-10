@@ -1,0 +1,10 @@
+# Generated data and database artifacts
+NBA_Cleaned.csv
+NBA_Project.db
+NBA_Final.db
+*.db-journal
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+.env
+.DS_Store
