@@ -54,17 +54,18 @@ Across five NBA seasons (2020–21 through 2024–25), the **season-to-date scor
 
 Unusually high-scoring games were harder to predict. These groups use actual final scores, so this comparison is retrospective, not a pregame difficulty classification.
 
-## Repository files and reproducibility
+## Repository structure and reproducibility
 
-**Currently published:** [`notebooks/Final_Project_Code.ipynb`](notebooks/Final_Project_Code.ipynb), [`assets/test-model-mae.svg`](assets/test-model-mae.svg), and [`data/README.md`](data/README.md), plus this README, `.gitignore`, and `requirements.txt`.
+- [Analysis notebook](notebooks/Final_Project_Code.ipynb) — data preparation, SQLite database, exploratory analysis, model comparison, and evaluation.
+- [Model comparison chart](assets/test-model-mae.svg) — held-out test errors.
+- [Dataset guide](data/README.md) — source files and storage requirements.
+- `requirements.txt` — Python dependencies.
 
-**Not included in this GitHub repository yet:** the five raw CSV files and the full PDF project report. This portfolio README summarizes the report, but the notebook cannot execute until the original CSVs are supplied. The original source materials and report are retained separately by the project owner.
+The project uses five source datasets: `Players.csv`, `Games.csv`, `PlayerStatistics.csv`, `TeamStatistics.csv`, and `TeamHistories.csv`. See the [data guide](data/README.md) for the source and setup. The largest file, `PlayerStatistics.csv`, requires Git LFS or a separate download because it exceeds GitHub's standard 100 MB file limit.
 
-**Data limitation:** `PlayerStatistics.csv` is approximately 375 MiB and exceeds GitHub's 100 MiB per-file limit; it should be obtained from the original dataset source and placed in `data/PlayerStatistics.csv`, rather than pushed to ordinary Git history.
+**Data source:** [Eoin A. Moore — Historical NBA Data and Player Box Scores (Kaggle)](https://www.kaggle.com/datasets/eoinamoore/historical-nba-data-and-player-box-scores). Figures reflect the December 2026 source snapshot; later releases may differ.
 
-**Data source:** [Eoin A. Moore — Historical NBA Data and Player Box Scores (Kaggle)](https://www.kaggle.com/datasets/eoinamoore/historical-nba-data-and-player-box-scores). Results reflect the project's local December 2026 snapshot; newer Kaggle data can yield different counts.
-
-### Suggested local setup
+### Running the notebook
 
 ```bash
 python -m venv .venv
@@ -73,7 +74,7 @@ pip install -r requirements.txt
 jupyter lab
 ```
 
-Run the notebook from the repository root with all matching source CSVs in `data/`. It builds cleaned data and SQLite databases, then performs SQL, exploratory analysis, and prediction evaluations. **A clean full rerun after portability changes has not yet been independently verified.**
+From the repository root, place the five source CSVs in `data/` and run `notebooks/Final_Project_Code.ipynb` in order. The notebook creates cleaned data, SQLite databases, and analytical outputs. The environment may require adjustment for full reproduction.
 
 ## Tools and methods
 
@@ -89,4 +90,4 @@ Python, Pandas, NumPy, SQLite, SQL joins and aggregations, relational schema des
 
 ## Credits
 
-**Mahit Patel, Jay Patel, and Mukund Patel**, Rutgers University — CS 210 group project, December 2026. All three are credited; individual task attribution should follow the group's verified contribution statement.
+**Mahit Patel, Jay Patel, and Mukund Patel**, Rutgers University — CS 210 group project, December 2026. All three contributors are credited for the CS 210 group project.
