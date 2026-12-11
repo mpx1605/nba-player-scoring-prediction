@@ -1,12 +1,17 @@
-# Data sources and usage
+# Dataset setup
 
-The original project used five CSV files from [Eoin A. Moore's historical NBA dataset on Kaggle](https://www.kaggle.com/datasets/eoinamoore/historical-nba-data-and-player-box-scores):
+This project uses a December 2026 snapshot of five CSV files from [Eoin A. Moore's NBA dataset on Kaggle](https://www.kaggle.com/datasets/eoinamoore/historical-nba-data-and-player-box-scores).
 
-- `PlayerStatistics.csv` — core player-game dataset, **approximately 375 MiB**; too large for a standard GitHub repository file. Download the original source data and place it in this folder.
-- `Players.csv` — names and player IDs.
-- `Games.csv` — game identifiers, home/away teams, and dates.
-- `TeamStatistics.csv` and `TeamHistories.csv` — inspected as context, not model features.
+| File | Role | GitHub status |
+| --- | --- | --- |
+| `Players.csv` | Player identities and names | Included |
+| `TeamHistories.csv` | Historical team metadata | Included |
+| `Games.csv` | Game dates and home/away teams | Upload needed |
+| `TeamStatistics.csv` | Supplemental team context | Upload needed |
+| `PlayerStatistics.csv` | Main player-game modeling dataset | Upload needed — use Git LFS |
 
-**The December 2026 snapshot used for the report may not match newer Kaggle downloads.** The source notebook expects all five files in `data/`. The analysis outputs `NBA_Cleaned.csv`, `NBA_Project.db`, `NBA_Final.db`, and plots when executed from the repository root.
+The `PlayerStatistics.csv` file is approximately 375 MiB, above GitHub's 100 MiB limit for ordinary Git files. Git LFS stores large file contents separately while keeping versioned pointers in the repository. The three files not yet uploaded are available in the original project data.
 
-The main dataset was not uploaded here due to GitHub size limits. Source files are redistributable only according to the source dataset's terms.
+To reproduce the analysis, place all five CSVs in `data/` and run the notebook from the repository root. It creates `NBA_Cleaned.csv`, `NBA_Project.db`, `NBA_Final.db`, and figures as local outputs.
+
+*Note:* Counts and results reflect the project's original snapshot; the current Kaggle release may differ.
